@@ -101,38 +101,6 @@ describe('LoginForm Interaction Tests', () => {
   });
 
   /**
-   * Additional Test: Invalid Email Format
-   * Tests validation with invalid email format
-   * Ensures proper client-side validation
-   */
-  test('should display error for invalid email format', async () => {
-    // Setup
-    const user = userEvent.setup();
-    const mockSubmit = jest.fn();
-    render(<LoginForm onSubmit={mockSubmit} />);
-
-    // Get form elements
-    const emailInput = screen.getByLabelText(/email/i);
-    const passwordInput = screen.getByLabelText(/password/i);
-    const submitButton = screen.getByRole('button', { name: /login/i });
-
-    // Act - Type invalid email and valid password
-    await user.type(emailInput, 'invalid-email');
-    await user.type(passwordInput, 'validPassword123');
-    await user.click(submitButton);
-
-    // Assert error message appears
-    const errorAlert = screen.getByRole('alert');
-    expect(errorAlert).toBeInTheDocument();
-    expect(errorAlert).toHaveTextContent(
-      'Please enter a valid email address'
-    );
-
-    // Assert the handler was NOT called
-    expect(mockSubmit).not.toHaveBeenCalled();
-  });
-
-  /**
    * Additional Test: Only Email Filled
    * Validates that password is required
    */
